@@ -1,0 +1,32 @@
+# This is an example macro file for running an "anomaly" simulation.
+# It uses the custom commands we defined in DetectorMessenger to build a
+# complex target before starting the particle beam.
+
+# --------------------------------------------------------------------
+# GEOMETRY CONFIGURATION
+# --------------------------------------------------------------------
+
+# It's good practice to start by clearing any pre-existing anomalies,
+# ensuring we have a clean slate before defining the new geometry.
+/VegaSim/det/clearAnomalies
+
+# Add a low-density anomaly: a 20cm x 20cm x 20cm air void.
+# Command: /VegaSim/det/addVoid [sizeX] [sizeY] [sizeZ] [unit] [posX] [posY] [posZ] [unit]
+/VegaSim/det/addVoid 20 20 20 cm 25 0 0 cm
+
+# Add a high-density anomaly: a steel rebar.
+# Command: /VegaSim/det/addRebar [radius] [length] [0] [unit] [posX] [posY] [posZ] [unit]
+# This creates a rebar with a 2cm radius and 80cm length.
+/VegaSim/det/addRebar 2 80 0 cm -30 0 0 cm
+
+# --------------------------------------------------------------------
+# RUN EXECUTION
+# --------------------------------------------------------------------
+
+# Initialize the run. This command MUST be called after any geometry
+# changes to make sure the world is rebuilt with our new anomalies.
+/run/initialize
+
+# Start the beam. For an anomaly run, we might simulate fewer events
+# per run, since we will be running many different anomaly configurations.
+/run/beamOn 10000

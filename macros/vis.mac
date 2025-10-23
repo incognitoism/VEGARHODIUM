@@ -1,0 +1,19 @@
+# vis_headless.mac - for headless Docker / batch runs
+# Open an offscreen TSG renderer (no X server needed)
+# Use one of the drivers that were shown in your error log:
+#   TSG_OFFSCREEN, TSG_FILE, DAWNFILE, RayTracer, VRML2FILE, etc.
+
+/vis/open TSG_OFFSCREEN
+/vis/drawVolume
+/vis/viewer/set/viewpointThetaPhi 70 20
+/vis/viewer/set/style wireframe
+/vis/scene/add/trajectories
+/vis/scene/endOfEventAction accumulate
+
+# optionally write an image file (TSG may produce files automatically)
+# For DAWNFILE (vector) you would:
+# /vis/sceneHandler/attach DAWNFILE
+# /vis/open DAWNFILE
+# then /vis/ogl/print eps/ps/png commands if available in your build.
+
+# End of macro
